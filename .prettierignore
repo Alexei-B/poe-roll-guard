@@ -1,0 +1,9 @@
+dist/
+target/
+node_modules/
+.cache/
+data/mod-db.json
+ui/src/bindings/
+src-tauri/gen/
+src-tauri/icons/
+package-lock.json

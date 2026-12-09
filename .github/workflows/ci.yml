@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # The input hooks and the overlay are Windows code, so everything is
+    # built and tested there.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - run: npm ci
+
+      - name: Interface checks (format, lint, types, tests)
+        run: npm run check:ui
+
+      # The application crate embeds the built interface, so it has to exist
+      # before any Rust is compiled.
+      - name: Build the interface
+        run: npm run build
+
+      - name: Rust checks (format, clippy, tests)
+        run: npm run check:rust
+
+      # `cargo test` regenerates the TypeScript types from the Rust sources.
+      - name: Generated bindings are committed
+        run: git diff --exit-code -- ui/src/bindings

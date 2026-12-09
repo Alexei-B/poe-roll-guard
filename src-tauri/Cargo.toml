@@ -1,0 +1,29 @@
+[package]
+name = "rollguard"
+description = "Roll Guard: an overlay that judges rolled Path of Exile items and blocks clicks that would destroy a match."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+log = "0.4"
+rollguard-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-log = "2"
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+rollguard-win.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

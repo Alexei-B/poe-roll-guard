@@ -1,0 +1,156 @@
+/* The verdict on an item, shown in the overlay and in the editor's test panel. */
+
+.advice {
+  --tone: var(--muted);
+
+  display: grid;
+  gap: 0.35em;
+  padding: 0.6em 0.8em;
+  border-left: 0.3em solid var(--tone);
+  border-radius: 0.4em;
+  background: var(--surface);
+}
+
+.advice--done {
+  --tone: var(--good);
+}
+
+.advice--augment,
+.advice--transmute {
+  --tone: var(--warn);
+}
+
+.advice--reroll {
+  --tone: var(--accent);
+}
+
+.advice--unreadable,
+.advice--out-of-reach {
+  --tone: var(--bad);
+}
+
+.advice__verdict {
+  color: var(--tone);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.advice__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 0.7em;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.advice__obstacle {
+  color: var(--text);
+}
+
+.advice__completions {
+  color: var(--muted);
+}
+
+.shortfalls {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortfall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7em;
+}
+
+.shortfall__levels {
+  color: var(--muted);
+}
+
+.advice__lead {
+  color: var(--text);
+}
+
+.match {
+  font-weight: 600;
+}
+
+.match--full {
+  color: var(--good);
+}
+
+.match--partial {
+  color: var(--warn);
+}
+
+.mods,
+.conditions {
+  display: grid;
+  gap: 0.2em;
+}
+
+.mod,
+.condition {
+  display: flex;
+  gap: 0.5em;
+  align-items: baseline;
+}
+
+.mod {
+  color: var(--muted);
+}
+
+.mod--wanted {
+  color: var(--text);
+}
+
+.mod__tier {
+  flex: none;
+  min-width: 1.6em;
+  font-weight: 700;
+}
+
+.mod__text {
+  flex: 1;
+}
+
+.mod__note {
+  color: var(--warn);
+}
+
+.mod__mark {
+  flex: none;
+  color: var(--good);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.conditions {
+  padding-top: 0.4em;
+  border-top: 1px solid var(--line);
+}
+
+.condition {
+  color: var(--muted);
+}
+
+.condition__state {
+  flex: none;
+  width: 4.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.condition--met,
+.condition--met .condition__state {
+  color: var(--good);
+}
+
+.condition__label {
+  flex: 1;
+}
+
+.condition__tier {
+  flex: none;
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the editor and overlay windows may ask the backend to do.",
+  "windows": ["editor", "overlay"],
+  "permissions": ["core:default"]
+}

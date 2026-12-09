@@ -1,0 +1,72 @@
+/* Shared by the editor and the overlay: colours, type and small parts. */
+
+:root {
+  --ground: #14161a;
+  --surface: #1d2026;
+  --raised: #272b33;
+  --line: #3a404b;
+  --text: #e6e8ec;
+  --muted: #9aa2af;
+  --accent: #6aa9ff;
+  --good: #58c98a;
+  --warn: #e8b44c;
+  --bad: #f0736a;
+  --prefix: #7fb2ff;
+  --suffix: #d59cf5;
+
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+p,
+ul,
+h1,
+h2 {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  flex: none;
+  padding: 0 0.45em;
+  border: 1px solid currentcolor;
+  border-radius: 0.3em;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge--prefix {
+  color: var(--prefix);
+}
+
+.badge--suffix {
+  color: var(--suffix);
+}
+
+.badge--unknown {
+  color: var(--bad);
+}
+
+.fatal {
+  margin: 2rem;
+  color: var(--bad);
+}
