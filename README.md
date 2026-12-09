@@ -206,7 +206,8 @@ npm run check
 
 This runs Prettier, ESLint (strict, type-checked), the TypeScript compiler and
 the interface tests, then `cargo fmt`, Clippy (pedantic, warnings are errors)
-and the Rust tests. CI runs the same on every push.
+and the Rust tests. CI runs the same on every push, with Rust 1.96. Clippy
+gains lints with every release, so a newer toolchain may report more.
 
 After changing a Rust type that the interface uses, run `cargo test` and commit
 the regenerated files in `ui/src/bindings`.

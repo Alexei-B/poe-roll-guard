@@ -479,7 +479,7 @@ mod tests {
 
         let normal = parse(fixtures::NORMAL).unwrap();
         assert_eq!(normal.rarity, Rarity::Normal);
-        assert!(normal.mods.is_empty());
+        assert_eq!(normal.mods, vec![]);
     }
 
     #[test]
